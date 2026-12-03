@@ -1,0 +1,97 @@
+{
+  "name": "tdm-lab",
+  "displayName": "tdm-lab",
+  "description": "teste de serviços",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.140.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:tdm-lab.helloWorld",
+    "onCommand:tdm-lab.executaDb"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tdm-lab.helloWorld",
+        "title": "TDM: Abrir painel de APIs"
+      },
+      {
+        "command": "tdm-lab.executaDb",
+        "title": "TDM: Abrir página Executa DB"
+      },
+      {
+        "command": "tdm-lab.limparSenha",
+        "title": "TDM: Limpar senha salva"
+      }
+    ],
+    "configuration": {
+      "title": "TDM Lab",
+      "properties": {
+        "tdmLab.loginUrl": {
+          "type": "string",
+          "default": "http://localhost:4200/gw/auth/login",
+          "description": "URL de login para obtenção do token."
+        },
+        "tdmLab.jornadaUrl": {
+          "type": "string",
+          "default": "http://localhost:3000/api/jornadas/abertura-contas",
+          "description": "URL da jornada de abertura de contas."
+        },
+        "tdmLab.usuario": {
+          "type": "string",
+          "default": "m627529",
+          "description": "Usuário utilizado no login do TDM/BIAT."
+        },
+        "tdmLab.agency": {
+          "type": "string",
+          "default": "3995",
+          "description": "Agência utilizada na jornada."
+        },
+        "tdmLab.environment": {
+          "type": "string",
+          "default": "TU",
+          "description": "Ambiente utilizado na jornada."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.140.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "@types/node-fetch": "^2.6.13",
+    "node-fetch": "^2.7.0"
+  }
+}
